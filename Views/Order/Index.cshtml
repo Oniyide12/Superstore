@@ -1,0 +1,88 @@
+﻿@model IEnumerable<OrderVM>
+@{
+	ViewBag.Title = "Order home page";
+
+}
+<div class="container">
+	<h2>Orders Page</h2>
+	<h3>
+		<a asp-action="Create" class="btn text-success"><i class="bi bi-plus-circle-fill"></i>Make Order</a>
+	</h3>
+	<form asp-controller="Order" asp-action="Index">
+		<p>
+			<label>Product Name &nbsp;<input type="text" name="searchString" /></label>
+			<input type="submit" value="Search" />&nbsp;&nbsp;&nbsp;&nbsp;
+			<div class=" text-end">
+				<a asp-action="Index" class="btn btn-primary text-success">Refresh</a>
+				<a asp-controller="Invent" asp-action="Index" class="btn btn-primary text-warning">Back</a>
+
+			</div>
+		</p>
+	</form>
+
+	<table class="table">
+		<thead>
+			<tr>
+				<th>
+					@Html.DisplayNameFor(model => model.ProductName)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.SupplierName)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.OrderDate)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.OrderQuantity)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.OrderStatus)
+				</th>
+				<th>
+
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+
+			@foreach (var item in Model)
+			{
+				using (Html.BeginForm("Delete", "Order", new { id = item.OrderId }))
+				{
+
+					<tr>
+						<td>
+							@Html.DisplayFor(modelItem => item.ProductName)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.SupplierName)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.OrderDate)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.OrderQuantity)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.OrderStatus)
+						</td>
+						<td>
+							<a asp-action="Edit" asp-route-id="@item.OrderId" class="btn btn-secondary text-primary"><i class="bi bi-pencil-square"></i>Edit</a>
+
+						</td>
+						<td>
+
+							<input type="submit" value="Cancel" class="btn btn-danger text-primary" onclick="return confirm('Are you sure you want to cancel the order of @item.ProductName')" />
+
+						</td>
+					</tr>
+				}
+
+
+			}
+
+		</tbody>
+	</table>
+
+</div>
+

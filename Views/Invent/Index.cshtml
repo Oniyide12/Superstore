@@ -1,0 +1,124 @@
+﻿@model IEnumerable<InventVM>
+@{
+	ViewBag.Title = "Inventory home page";
+
+}
+<div class="container">
+	
+	<a asp-action="Create" class="btn text-success"><i class="bi bi-plus-circle-fill"></i>Add a New Inventory</a>
+	<form asp-controller="Invent" asp-action="Index">
+		<p>
+			<label>Product Name &nbsp;<input type="text" name="searchString" /></label>
+			<input type="submit" value="Search" />&nbsp;&nbsp;&nbsp;&nbsp;
+			<div class=" text-end">
+				<a asp-action="Index" class="btn btn-primary text-success">Refresh</a>
+				
+			</div>
+		</p>
+	</form>
+
+	<table class="table">
+		<thead>
+			<tr>
+				<th>
+					@Html.DisplayNameFor(model => model.ProductName)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.CategoryName)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.StockMin)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.StockMax)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Quantity)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Price)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.DiscountPrice)
+				</th>
+
+
+				<th>
+
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+
+			@foreach (var item in Model)
+			{
+				using (Html.BeginForm("Delete", "Invent", new { id = item.InventId }))
+				{
+
+
+
+					<tr>
+						<td>
+							@Html.DisplayFor(modelItem => item.ProductName)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.CategoryName)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.StockMin)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.StockMax)
+						</td>
+						<td>
+							@if(item.Quantity<item.StockMin)
+							{
+								<span style="color:red">@Html.DisplayFor(modelItem => item.Quantity)</span>
+
+							}
+							else if (item.Quantity<=item.StockMin+30)
+							{
+								<span style="color:yellow">@Html.DisplayFor(modelItem => item.Quantity)</span>
+
+							}
+							else if (item.Quantity <item.StockMax)
+							{
+								<span style="color:green">@Html.DisplayFor(modelItem => item.Quantity)</span>
+
+							}
+							else  
+							{
+								<span style="color:gray">@Html.DisplayFor(modelItem => item.Quantity)</span>
+
+							}
+							
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.Price)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.DiscountPrice)
+						</td>
+
+						<td>
+							<a asp-action="Edit" asp-route-id="@item.InventId" class="btn btn-secondary text-primary"><i class="bi bi-pencil-square"></i>Edit</a>
+
+						</td>
+						<td>
+
+							<input type="submit" value="Remove" class="btn btn-danger text-primary" onclick="return confirm('Are you sure you want to remove the inventory of @item.ProductName')" />
+
+						</td>
+
+					</tr>
+				}
+
+
+
+			}
+
+		</tbody>
+	</table>
+
+</div>
+

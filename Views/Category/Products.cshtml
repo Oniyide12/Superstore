@@ -1,0 +1,40 @@
+﻿@model Category
+@{
+	ViewBag.Title = "Product Lists";
+}
+<h1>@Model.CategoryName Products</h1>
+
+@if (Model.productCategories != null && Model.productCategories.Any())
+{
+	<h4>
+		Products
+	</h4>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Product Name</th>
+
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var productcategory in Model.productCategories)
+			{
+
+
+				<tr>
+					<td>@productcategory.Product.ProductName</td>
+
+
+				</tr>
+			}
+
+
+		</tbody>
+	</table>
+
+}
+<div>
+	<a asp-action="Index" class="btn btn-secondary text-warning">Back to List</a>
+</div>
+
+

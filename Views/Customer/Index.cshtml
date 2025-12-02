@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Customer>
+@{
+	ViewBag.Title = "Customers Page";
+}
+<h2>Customers Page</h2>
+<h4>
+	<a asp-action="Create" class="btn text-success"><i class="bi bi-plus-circle-fill"></i> Add a New Customer</a>
+</h4>
+<form asp-controller="Customer" asp-action="Index">
+	<p>
+		<label>Customer Name &nbsp;<input type="text" name="searchString" /></label>
+		<input type="submit" value="Search" />&nbsp;&nbsp;&nbsp;&nbsp;
+		<div class=" text-end">
+			<a asp-action="Index" class="btn btn-primary text-success">Refresh</a>
+			<a asp-controller="Invent" asp-action="Index" class="btn btn-primary text-warning">Back</a>
+		</div>
+	</p>
+</form>
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>
+				@Html.DisplayNameFor(model => model.CustomerName)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.PhoneNumber)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Email)
+			</th>
+			<th>
+
+			</th>
+		</tr>
+	</thead>
+	<tbody>
+
+		@foreach (Customer i in Model)
+		{
+			using (Html.BeginForm("Delete", "Customer", new { id = i.CustomerId }))
+			{
+
+			<tr>
+				<td>
+					@Html.DisplayFor(modelItem => i.CustomerName)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.PhoneNumber)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.Email)
+				</td>
+				<td>
+						<a asp-action="Details" asp-route-id="@i.CustomerId" class="btn btn-info text-secondary"><i class="bi bi-bookmark-star-fill"></i>Details</a>
+				</td>
+				<td>
+						<a asp-action="Edit" asp-route-id="@i.CustomerId" class="btn btn-secondary text-primary"><i class="bi bi-pencil-square"></i>Edit</a>
+				</td>
+				<td>
+						<input type="submit" value="Remove" class="btn btn-danger text-primary" onclick="return confirm('Are you sure you want to  Remove @i.CustomerName')" />
+				</td>
+			</tr>
+			}
+
+
+		}
+
+	</tbody>
+</table>

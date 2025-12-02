@@ -1,0 +1,35 @@
+﻿@model ProductSupplierVm
+@{
+    ViewBag.Title = "Add supplier to Products";
+}
+<h2>Add products to Suppliers</h2>
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="ProSup">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="ProductSupplier.ProductId" class="control-label"></label>
+                <select asp-for="ProductSupplier.ProductId" asp-items="Model.Products" class="form-control">
+                    <option value="" disabled selected>--Select Product--</option>
+                </select>
+                <span asp-validation-for="ProductSupplier.ProductId" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <label asp-for="ProductSupplier.SupplierId" class="control-label"></label>
+                <select asp-for="ProductSupplier.SupplierId" asp-items="Model.Suppliers" class="form-control">
+                    <option value="" disabled selected>--Select Supplier--</option>
+                </select>
+                <span asp-validation-for="ProductSupplier.SupplierId" class="text-danger"></span>
+            </div>
+           
+           
+
+
+            <div class="form-group">
+                <input type="submit" value="Add" class="btn btn-success text-primary" />
+                <a asp-action="Index" class="btn btn-primary text-warning">Back </a>
+            </div>
+        </form>
+    </div>
+    </div>

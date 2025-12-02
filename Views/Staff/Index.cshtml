@@ -1,0 +1,79 @@
+﻿@using Superstore.Areas.Identity.Data
+@model IEnumerable<ApplicationUser>
+
+<h2>Staffs</h2>
+<p>
+	<a asp-action="AssignRole" class="btn text-success"><i class="bi bi-plus-circle-fill"></i> Add role to Employee</a>
+
+</p>
+<form asp-controller="Staff" asp-action="Index">
+	<p>
+		<label>First Name &nbsp;<input type="text" name="searchString" /></label>
+		<input type="submit" value="Search" />&nbsp;&nbsp;&nbsp;&nbsp;
+		<div class=" text-end">
+			<a asp-action="Index" class="btn btn-primary text-success">Refresh</a>
+			<a asp-controller="Invent" asp-action="Index" class="btn btn-primary text-warning">Back</a>
+
+		</div>
+	</p>
+</form>
+
+<table class="table">
+	<thead>
+		<tr>
+
+			<th>
+				@Html.DisplayNameFor(model => model.FirstName)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.LastName)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.PhoneNumber)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.Address)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.City)
+			</th>
+			<th>
+				@Html.DisplayNameFor(model => model.State)
+			</th>
+
+		</tr>
+
+	</thead>
+	<tbody>
+		@foreach (var i in Model)
+		{
+			<tr>
+
+				<td>
+					@Html.DisplayFor(modelItem => i.FirstName)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.LastName)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.PhoneNumber)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.Address)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.City)
+				</td>
+				<td>
+					@Html.DisplayFor(modelItem => i.State)
+				</td>
+
+			</tr>
+
+		}
+
+
+
+
+	</tbody>
+</table>

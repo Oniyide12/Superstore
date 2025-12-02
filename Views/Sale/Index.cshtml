@@ -1,0 +1,93 @@
+﻿@model IEnumerable<SaleVm>
+@{
+	ViewBag.Title = "Sale page";
+
+}
+<div class="container">
+	<h3>Sales Page</h3>
+	<a asp-action="Create" class="btn text-success"><i class="bi bi-plus-circle-fill"></i> New Sales</a>
+	<form asp-controller="Sale" asp-action="Index">
+		<p>
+			<label>Product Name &nbsp;<input type="text" name="searchString" /></label>
+			<input type="submit" value="Search" />&nbsp;&nbsp;&nbsp;&nbsp;
+			<div class=" text-end">
+				<a asp-action="Index" class="btn btn-primary text-success">Refresh</a>
+				<a asp-controller="Invent" asp-action="Index" class="btn btn-primary text-warning">Back</a>
+
+			</div>
+		</p>
+	</form>
+
+	<table class="table">
+		<thead>
+			<tr>
+				<th>
+					@Html.DisplayNameFor(model => model.SaleDate)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.SaleQuantity)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.SalePrice)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.ProductName)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.CustomerName)
+				</th>
+				
+				
+				<th>
+
+				</th>
+			</tr>
+		</thead>
+		<tbody>
+
+			@foreach (var item in Model)
+			{
+				using (Html.BeginForm("Delete", "Sale", new { id = item.SalesId }))
+				{
+
+				
+
+					<tr>
+					<td>
+						@Html.DisplayFor(modelItem => item.SaleDate)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.SaleQuantity)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.SalePrice)
+					</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.ProductName)
+						</td>
+						<td>
+							@Html.DisplayFor(modelItem => item.CustomerName)
+						</td>
+						
+						<td>
+							<a asp-action="Edit" asp-route-id="@item.SalesId" class="btn btn-secondary text-primary"><i class="bi bi-pencil-square"></i>Edit</a>
+
+						</td>
+						<td>
+
+							<input type="submit" value="Cancel" class="btn btn-danger text-primary" onclick="return confirm('Are you sure you want to cancel the sale of @item.ProductName')" />
+
+						</td>
+						
+					</tr>
+					}
+				
+
+
+			}
+
+		</tbody>
+	</table>
+
+</div>
+

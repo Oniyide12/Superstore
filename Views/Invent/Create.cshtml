@@ -1,0 +1,60 @@
+﻿@model InventCreateVM
+@{
+    ViewBag.Title = "Add Inventory";
+}
+<h2>Add a New inventory</h2>
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Invent.ProductId" class="control-label"></label>
+                <select asp-for="Invent.ProductId" asp-items="Model.Products" class="form-control">
+                    <option value="" disabled selected>--Select Product--</option>
+                </select>
+                <span asp-validation-for="Invent.ProductId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Invent.CategoryId" class="control-label"></label>
+                <select asp-for="Invent.CategoryId" asp-items="Model.Categories" class="form-control">
+                    <option value="" disabled selected>--Select Category--</option>
+                </select>
+                <span asp-validation-for="Invent.CategoryId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Invent.StockMin" class="control-label"></label>
+                <input asp-for="Invent.StockMin" class="form-control" />
+                <span asp-validation-for="Invent.StockMin" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Invent.StockMax" class="control-label"></label>
+                <input asp-for="Invent.StockMax" class="form-control" />
+                <span asp-validation-for="Invent.StockMax" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Invent.Quantity" class="control-label"></label>
+                <input asp-for="Invent.Quantity" class="form-control" />
+                <span asp-validation-for="Invent.Quantity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Invent.Price" class="control-label"></label>
+                <input asp-for="Invent.Price" class="form-control" />
+                <span asp-validation-for="Invent.Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Invent.DiscountPrice" class="control-label"></label>
+                <input asp-for="Invent.DiscountPrice" class="form-control" />
+                <span asp-validation-for="Invent.DiscountPrice" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Add" class="btn btn-success text-primary" />
+                <a asp-action="Index" class="btn btn-primary text-warning">Back </a>
+            </div>
+        </form>
+    </div>
+</div>
+

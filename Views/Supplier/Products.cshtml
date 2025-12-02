@@ -1,0 +1,39 @@
+﻿@model Supplier
+@{
+	ViewBag.Title = "Supplier Details";
+}
+<h1>@Model.SupplierName Details</h1>
+
+@if (Model.productSuppliers != null && Model.productSuppliers.Any())
+{
+	<h4>
+		Products
+	</h4>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Product Name</th>
+				
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var productsupplier in Model.productSuppliers)
+			{
+				
+
+				<tr>
+					<td>@productsupplier.Product.ProductName</td>
+					
+					
+				</tr>
+				}
+
+			
+		</tbody>
+	</table>
+
+}
+<div>
+	<a asp-action="Index" class="btn btn-primary text-warning">Back to List</a>
+</div>
+
